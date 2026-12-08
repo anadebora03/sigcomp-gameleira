@@ -27,7 +27,7 @@ export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname
   console.log('[middleware] Rota acessada:', { pathname, hasUser: !!user, userId: user?.id })
 
-  const isPublicPath = ['/login', '/recuperar-senha', '/nova-senha'].some(p =>
+  const isPublicPath = ['/login', '/recuperar-senha', '/nova-senha', '/api/keepalive', '/api/backup'].some(p =>
     request.nextUrl.pathname.startsWith(p)
   )
 
