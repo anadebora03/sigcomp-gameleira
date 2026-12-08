@@ -33,6 +33,7 @@ export async function GET(request: Request) {
 
     const dados: Record<string, unknown[]> = {}
     const erros: Record<string, string> = {}
+    const avisos: Record<string, string> = {}
     for (const tabela of tabelas) {
       const linhas: unknown[] = []
       for (let de = 0; ; de += PAGINA) {
@@ -48,7 +49,7 @@ export async function GET(request: Request) {
     const usuariosAuth: unknown[] = []
     for (let page = 1; ; page++) {
       const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: PAGINA })
-      if (error) { erros['auth.users'] = error.message; break }
+      if (error) { avisos['auth.users'] = error.message; break } // não bloqueia: public.usuarios já tem os dados
       usuariosAuth.push(...data.users)
       if (data.users.length < PAGINA) break
     }
@@ -87,6 +88,7 @@ export async function GET(request: Request) {
       auth_usuarios: usuariosAuth,
       storage: arquivos,
       erros,
+      avisos,
     })
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'erro desconhecido'
